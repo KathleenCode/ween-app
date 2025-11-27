@@ -1,0 +1,26 @@
+{
+  "name": "cursed-tarot",
+  "version": "1.0.0",
+  "description": "A haunted tarot game selector powered by resurrected COBOL",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node src/server.js",
+    "start": "node src/server.js",
+    "compile-cobol": "cobc -x -o bin/tarot src/cobol/TAROT.cob"
+  },
+  "keywords": [
+    "kiroween",
+    "tarot",
+    "cobol",
+    "spooky",
+    "halloween",
+    "frankenstein"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cobol": "^2.0.4",
+    "express": "^4.18.2"
+  }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎴 The Cursed Tarot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Stage 1: Witch's Welcome -->
+    <div id="welcome-stage" class="stage active">
+        <div class="welcome-container">
+            <h1 class="spooky-title">THE CURSED TAROT</h1>
+            <p class="subtitle">Powered by Ancient COBOL Spirits from 1959</p>
+            
+            <div class="witch-scene">
+                <svg class="witch-svg float-animation" viewBox="0 0 200 200" width="150">
+                    <circle cx="100" cy="80" r="30" fill="#8B4513"/>
+                    <polygon points="70,50 100,20 130,50" fill="#000"/>
+                    <circle cx="90" cy="75" r="3" fill="#ff0"/>
+                    <circle cx="110" cy="75" r="3" fill="#ff0"/>
+                    <path d="M 85 90 Q 100 95 115 90" stroke="#000" fill="none" stroke-width="2"/>
+                    <rect x="85" y="110" width="30" height="60" fill="#4B0082"/>
+                    <line x1="85" y1="120" x2="60" y2="140" stroke="#4B0082" stroke-width="8"/>
+                    <line x1="115" y1="120" x2="140" y2="140" stroke="#4B0082" stroke-width="8"/>
+                </svg>
+                
+                <svg class="pumpkin-svg pulse-animation" viewBox="0 0 200 200" width="120">
+                    <ellipse cx="100" cy="100" rx="60" ry="70" fill="#ff6600"/>
+                    <path d="M 100 30 Q 100 20 100 10" stroke="#228B22" stroke-width="8" fill="none"/>
+                    <polygon points="70,80 85,90 70,100" fill="#000"/>
+                    <polygon points="130,80 115,90 130,100" fill="#000"/>
+                    <polygon points="85,120 100,130 115,120 100,140" fill="#000"/>
+                </svg>
+                
+                <svg class="witch-svg float-animation-delayed" viewBox="0 0 200 200" width="150">
+                    <circle cx="100" cy="80" r="30" fill="#8B4513"/>
+                    <polygon points="70,50 100,20 130,50" fill="#000"/>
+                    <circle cx="90" cy="75" r="3" fill="#ff0"/>
+                    <circle cx="110" cy="75" r="3" fill="#ff0"/>
+                    <path d="M 85 90 Q 100 95 115 90" stroke="#000" fill="none" stroke-width="2"/>
+                    <rect x="85" y="110" width="30" height="60" fill="#4B0082"/>
+                    <line x1="85" y1="120" x2="60" y2="140" stroke="#4B0082" stroke-width="8"/>
+                    <line x1="115" y1="120" x2="140" y2="140" stroke="#4B0082" stroke-width="8"/>
+                </svg>
+            </div>
+            
+            <p class="warning-text shake-animation">⚠️ WARNING: The spirits are restless tonight ⚠️</p>
+            <p class="intro-text">Draw a card from the cursed deck to discover your fate...</p>
+            
+            <button id="enter-btn" class="scared-button">
+                <span class="button-text">CLICK NEXT... IF YOU DARE</span>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Stage 2: Tarot Card Selection -->
+    <div id="tarot-stage" class="stage">
+        <div class="tarot-container">
+            <h2 class="stage-title">DRAW YOUR FATE</h2>
+            <p class="instruction">The ancient COBOL spirits await your choice...</p>
+            
+            <div class="monster-background">
+                <div class="monster monster-1">👹</div>
+                <div class="monster monster-2">🧛</div>
+                <div class="monster monster-3">🧟</div>
+                <div class="monster monster-4">👺</div>
+            </div>
+            
+            <div class="cards-container">
+                <div class="tarot-card" data-card="1">
+                    <div class="card-back">🎴</div>
+                </div>
+                <div class="tarot-card" data-card="2">
+                    <div class="card-back">🎴</div>
+                </div>
+                <div class="tarot-card" data-card="3">
+                    <div class="card-back">🎴</div>
+                </div>
+                <div class="tarot-card" data-card="4">
+                    <div class="card-back">🎴</div>
+                </div>
+                <div class="tarot-card" data-card="5">
+                    <div class="card-back">🎴</div>
+                </div>
+            </div>
+            
+            <div id="reading-result" class="reading-result hidden">
+                <h3 class="reading-title">YOUR FATE IS SEALED</h3>
+                <p class="card-name"></p>
+                <p class="fortune-text"></p>
+                <button id="play-game-btn" class="play-button">ENTER THE GAME</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Stage 3: Game Stage -->
+    <div id="game-stage" class="stage">
+        <div class="game-container">
+            <button id="back-to-tarot" class="back-button">← Back to Tarot</button>
+            <div id="game-content"></div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

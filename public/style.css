@@ -1,0 +1,453 @@
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&family=VT323&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'VT323', monospace;
+    background: #000;
+    color: #fff;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Stage Management */
+.stage {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+}
+
+.stage.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== STAGE 1: WELCOME ===== */
+#welcome-stage {
+    background: linear-gradient(135deg, #1a0033 0%, #000 50%, #330000 100%);
+    background-size: 200% 200%;
+    animation: backgroundShift 10s ease infinite;
+}
+
+@keyframes backgroundShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.welcome-container {
+    text-align: center;
+    padding: 40px;
+    max-width: 800px;
+}
+
+.spooky-title {
+    font-family: 'Nosifer', cursive;
+    font-size: 72px;
+    color: #ff0000;
+    text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000, 0 0 60px #ff0000;
+    margin-bottom: 20px;
+    animation: titlePulse 2s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.subtitle {
+    font-size: 24px;
+    color: #888;
+    margin-bottom: 40px;
+    font-style: italic;
+}
+
+.witch-scene {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 60px 0;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.witch-svg, .pumpkin-svg {
+    filter: drop-shadow(0 0 10px rgba(255, 100, 0, 0.7));
+}
+
+.float-animation {
+    animation: float 3s ease-in-out infinite;
+}
+
+.float-animation-delayed {
+    animation: float 3s ease-in-out infinite;
+    animation-delay: 1.5s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+.pulse-animation {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.warning-text {
+    font-size: 28px;
+    color: #ffff00;
+    margin: 30px 0;
+    text-shadow: 0 0 10px #ffff00;
+}
+
+.shake-animation {
+    animation: shake 0.5s ease-in-out infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.intro-text {
+    font-size: 22px;
+    color: #ccc;
+    margin-bottom: 40px;
+}
+
+.scared-button {
+    background: linear-gradient(45deg, #8B0000, #ff0000);
+    border: 3px solid #ff0000;
+    color: #fff;
+    font-family: 'Creepster', cursive;
+    font-size: 32px;
+    padding: 20px 50px;
+    cursor: pointer;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+    transition: all 0.3s;
+    animation: buttonGlow 2s ease-in-out infinite;
+}
+
+@keyframes buttonGlow {
+    0%, 100% { box-shadow: 0 0 30px rgba(255, 0, 0, 0.8); }
+    50% { box-shadow: 0 0 50px rgba(255, 0, 0, 1); }
+}
+
+.scared-button:hover {
+    transform: scale(1.1);
+    background: linear-gradient(45deg, #ff0000, #ff6600);
+}
+
+.scared-button:active {
+    transform: scale(0.95);
+}
+
+/* ===== STAGE 2: TAROT ===== */
+#tarot-stage {
+    background: radial-gradient(ellipse at center, #1a001a 0%, #000 70%);
+    position: relative;
+    overflow: hidden;
+}
+
+.tarot-container {
+    text-align: center;
+    padding: 40px;
+    max-width: 1200px;
+    position: relative;
+    z-index: 10;
+}
+
+.stage-title {
+    font-family: 'Nosifer', cursive;
+    font-size: 56px;
+    color: #9370DB;
+    text-shadow: 0 0 20px #9370DB;
+    margin-bottom: 20px;
+}
+
+.instruction {
+    font-size: 24px;
+    color: #ccc;
+    margin-bottom: 60px;
+}
+
+.monster-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.monster {
+    position: absolute;
+    font-size: 80px;
+    opacity: 0.3;
+    animation: monsterFloat 4s ease-in-out infinite;
+}
+
+.monster-1 {
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.monster-2 {
+    top: 20%;
+    right: 10%;
+    animation-delay: 1s;
+}
+
+.monster-3 {
+    bottom: 20%;
+    left: 15%;
+    animation-delay: 2s;
+}
+
+.monster-4 {
+    bottom: 10%;
+    right: 15%;
+    animation-delay: 3s;
+}
+
+@keyframes monsterFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(10deg); }
+}
+
+.cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin: 40px 0;
+}
+
+.tarot-card {
+    width: 150px;
+    height: 220px;
+    background: linear-gradient(135deg, #4B0082, #8B008B);
+    border: 3px solid #FFD700;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    position: relative;
+}
+
+.tarot-card:hover {
+    transform: translateY(-20px) scale(1.05);
+    box-shadow: 0 20px 50px rgba(255, 215, 0, 0.6);
+}
+
+.card-back {
+    font-size: 80px;
+    animation: cardPulse 2s ease-in-out infinite;
+}
+
+@keyframes cardPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.tarot-card.flipped .card-back {
+    display: none;
+}
+
+.tarot-card.selected {
+    animation: cardReveal 1s forwards;
+}
+
+@keyframes cardReveal {
+    0% { transform: rotateY(0deg); }
+    50% { transform: rotateY(90deg); }
+    100% { transform: rotateY(0deg); }
+}
+
+.reading-result {
+    margin-top: 60px;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 3px solid #FFD700;
+    border-radius: 15px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.reading-result.hidden {
+    display: none;
+}
+
+.reading-title {
+    font-family: 'Creepster', cursive;
+    font-size: 36px;
+    color: #FFD700;
+    margin-bottom: 20px;
+}
+
+.card-name {
+    font-size: 32px;
+    color: #ff6600;
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+.fortune-text {
+    font-size: 22px;
+    color: #ccc;
+    margin: 20px 0;
+    line-height: 1.6;
+}
+
+.play-button {
+    background: linear-gradient(45deg, #228B22, #32CD32);
+    border: 3px solid #32CD32;
+    color: #fff;
+    font-family: 'Creepster', cursive;
+    font-size: 28px;
+    padding: 15px 40px;
+    cursor: pointer;
+    border-radius: 10px;
+    margin-top: 20px;
+    transition: all 0.3s;
+}
+
+.play-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(50, 205, 50, 0.8);
+}
+
+/* ===== STAGE 3: GAMES ===== */
+#game-stage {
+    background: #000;
+}
+
+.game-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.back-button {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #fff;
+    color: #fff;
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+}
+
+.back-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+#game-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+}
+
+/* Game Styles */
+.game-frame {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.game-title {
+    font-family: 'Creepster', cursive;
+    font-size: 48px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 20px currentColor;
+}
+
+.game-area {
+    background: rgba(0, 0, 0, 0.8);
+    border: 3px solid;
+    border-radius: 15px;
+    padding: 40px;
+    min-height: 400px;
+    position: relative;
+}
+
+.game-score {
+    font-size: 32px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.game-instructions {
+    font-size: 20px;
+    margin-bottom: 30px;
+    color: #ccc;
+}
+
+/* Pumpkin Panic */
+.pumpkin-game { color: #ff6600; }
+.pumpkin-game .game-area { border-color: #ff6600; }
+
+/* Ghost Hunt */
+.ghost-game { color: #9370DB; }
+.ghost-game .game-area { border-color: #9370DB; }
+
+/* Zombie Escape */
+.zombie-game { color: #228B22; }
+.zombie-game .game-area { border-color: #228B22; }
+
+/* Spider Web */
+.spider-game { color: #8B4513; }
+.spider-game .game-area { border-color: #8B4513; }
+
+/* Skeleton Dance */
+.skeleton-game { color: #fff; }
+.skeleton-game .game-area { border-color: #fff; }
+
+.game-object {
+    font-size: 60px;
+    cursor: pointer;
+    display: inline-block;
+    margin: 10px;
+    transition: transform 0.2s;
+    animation: gameObjectFloat 2s ease-in-out infinite;
+}
+
+.game-object:hover {
+    transform: scale(1.2);
+}
+
+@keyframes gameObjectFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .spooky-title { font-size: 48px; }
+    .stage-title { font-size: 36px; }
+    .tarot-card { width: 120px; height: 180px; }
+    .card-back { font-size: 60px; }
+    .witch-svg, .pumpkin-svg { width: 100px; }
+}

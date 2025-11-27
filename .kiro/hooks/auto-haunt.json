@@ -1,0 +1,13 @@
+{
+  "name": "Tarot Reading on Save",
+  "description": "The ancient COBOL spirits sense changes and offer mystical guidance",
+  "trigger": {
+    "type": "onFileSave",
+    "filePattern": "**/*.{js,ts,jsx,tsx,cob,html,css}"
+  },
+  "action": {
+    "type": "sendMessage",
+    "message": "🎴 The cards have shifted... The ancient spirits sense changes in {{fileName}}. Draw a quick tarot reading: reveal any cursed patterns, zombie code, or phantom variables. The fate of this file hangs in the balance!"
+  },
+  "enabled": true
+}
